@@ -1,0 +1,49 @@
+<h2>Lista de Productos</h2>
+
+<div class="top-bar">
+  <input
+    type="number"
+    placeholder="Buscar por ID"
+    [(ngModel)]="filtroId"
+  >
+
+  <button (click)="buscarPorId()">🔍 Buscar</button>
+
+  <button (click)="cargar()">🔄 Ver todos</button>
+
+  <button routerLink="/nuevo">➕ Nuevo Registro</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Stock</th>
+      <th>Precio</th>
+      <th>Estado</th>
+      <th>Ubicación</th>
+      <th>Proveedor</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of productos">
+      <td>{{ p.id }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.stock }}</td>
+      <td>{{ p.precio }}</td>
+      <td>{{ p.estado }}</td>
+      <td>{{ p.ubicacion }}</td>
+      <td>{{ p.proveedorId }}</td>
+
+      <td>
+        <button class="editar" (click)="editar(p.id)">✏ Editar</button>
+        <button type="button" class="eliminar" (click)="eliminar(p.id)">
+          🗑 Eliminar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
